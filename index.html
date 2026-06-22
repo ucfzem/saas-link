@@ -1,341 +1,417 @@
-<!DOCTYPE html><html lang="en" data-theme="dark">
+<!DOCTYPE html><html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SaaS Link — Curated Tools for Builders</title>
-<style>
-:root {
-    --bg: #1a120b; --bg-card: #231810; --bg-nav: rgba(26,18,11,0.85);
-    --text: #faf8f3; --text-muted: #a89f94;
-    --gold: #d4af37; --gold-hover: #e5c158; --gold-dim: #b8860b;
-    --border: #3d3228; --shadow: rgba(212,175,55,0.08);
-    --shimmer: linear-gradient(90deg, transparent, rgba(212,175,55,0.06), transparent);
-}
-[data-theme="light"] {
-    --bg: #f5f1e8; --bg-card: #faf6ed; --bg-nav: rgba(245,241,232,0.9);
-    --text: #2c1810; --text-muted: #7d6b5a;
-    --gold: #b8860b; --gold-hover: #a07508; --gold-dim: #8b6914;
-    --border: #d4c9b8; --shadow: rgba(184,134,11,0.08);
-    --shimmer: linear-gradient(90deg, transparent, rgba(184,134,11,0.05), transparent);
-}
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-    background: var(--bg); color: var(--text); line-height: 1.6;
-    transition: background .35s, color .35s;
-    min-height: 100vh;
-}
-a { color: var(--gold); text-decoration: none; }
-a:hover { color: var(--gold-hover); }
-::selection { background: var(--gold); color: #1a120b; }
-
-nav {
-    position: sticky; top: 0; z-index: 100;
-    background: var(--bg-nav); backdrop-filter: blur(16px) saturate(180%);
-    border-bottom: 1px solid var(--border);
-    padding: 0 24px; height: 64px;
-    display: flex; align-items: center; justify-content: space-between;
-    transition: background .35s;
-}
-.nav-logo { font-size: 1.3rem; font-weight: 800; letter-spacing: -.5px; }
-.nav-logo span { color: var(--gold); }
-.nav-actions { display: flex; align-items: center; gap: 16px; }
-.theme-btn {
-    background: var(--bg-card); border: 1px solid var(--border);
-    color: var(--text); width: 38px; height: 38px; border-radius: 10px;
-    font-size: 1.1rem; cursor: pointer; transition: all .2s;
-    display: flex; align-items: center; justify-content: center;
-}
-.theme-btn:hover { border-color: var(--gold); }
-
-.container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
-
-header.hero {
-    text-align: center; padding: 80px 20px 60px;
-    position: relative; overflow: hidden;
-}
-header.hero::before {
-    content: ''; position: absolute; inset: 0;
-    background: radial-gradient(ellipse at 50% 0%, rgba(212,175,55,0.06) 0%, transparent 70%);
-    pointer-events: none;
-}
-.hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; letter-spacing: -1px; }
-.hero h1 span { color: var(--gold); }
-.hero p { color: var(--text-muted); font-size: 1.1rem; margin-top: 12px; max-width: 560px; margin-inline: auto; }
-
-.tagline-box {
-    display: inline-flex; align-items: center; gap: 8px;
-    background: var(--bg-card); border: 1px solid var(--border);
-    padding: 6px 16px; border-radius: 100px; margin-bottom: 20px;
-    font-size: .85rem; color: var(--text-muted);
-}
-.tagline-box .dot { width: 6px; height: 6px; border-radius: 50%; background: #22c55e; display: inline-block; }
-
-.filters {
-    display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
-    padding: 20px 0 32px; position: sticky; top: 64px; z-index: 50;
-    background: var(--bg); transition: background .35s;
-}
-.filter-btn {
-    padding: 7px 18px; border-radius: 100px; border: 1px solid var(--border);
-    background: var(--bg-card); color: var(--text-muted); cursor: pointer;
-    font-size: .88rem; font-weight: 500; transition: all .2s;
-}
-.filter-btn:hover { border-color: var(--gold); color: var(--gold); }
-.filter-btn.active { background: var(--gold); color: #1a120b; border-color: var(--gold); font-weight: 600; }
-
-.tools-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 24px; padding-bottom: 80px;
-}
-
-.tool-card {
-    background: var(--bg-card); border: 1px solid var(--border);
-    border-radius: 16px; padding: 28px; position: relative;
-    transition: all .4s cubic-bezier(.22,1,.36,1);
-    opacity: 0; transform: translateY(24px);
-    overflow: hidden;
-}
-.tool-card.visible { opacity: 1; transform: translateY(0); }
-.tool-card::before {
-    content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 3px;
-    background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    transition: left .6s;
-}
-.tool-card:hover { transform: translateY(-4px); border-color: var(--gold); box-shadow: 0 12px 40px var(--shadow); }
-.tool-card:hover::before { left: 100%; }
-.tool-card::after {
-    content: ''; position: absolute; inset: 0; border-radius: 16px;
-    background: var(--shimmer); background-size: 200% 100%;
-    opacity: 0; transition: opacity .4s; pointer-events: none;
-}
-.tool-card:hover::after { opacity: 1; animation: shimmer 1.5s infinite; }
-@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
-
-.card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
-.card-icon {
-    width: 48px; height: 48px; border-radius: 12px; border: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.5rem; background: var(--bg);
-}
-.card-price {
-    padding: 4px 12px; border-radius: 8px; border: 1px solid var(--gold);
-    color: var(--gold); font-size: .82rem; font-weight: 600;
-    background: rgba(212,175,55,0.06);
-}
-.tool-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 6px; }
-.tool-card p { color: var(--text-muted); font-size: .9rem; line-height: 1.5; margin-bottom: 16px; }
-.card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
-.tag {
-    padding: 3px 10px; border-radius: 6px; font-size: .78rem; font-weight: 500;
-    background: rgba(212,175,55,0.08); color: var(--gold); border: 1px solid rgba(212,175,55,0.12);
-}
-.card-link {
-    display: inline-flex; align-items: center; gap: 6px;
-    font-size: .9rem; font-weight: 600; color: var(--gold);
-    position: relative; z-index: 2;
-}
-.card-link::after { content: '→'; transition: transform .2s; }
-.card-link:hover::after { transform: translateX(4px); }
-
-.affiliate-box {
-    margin-top: 20px; padding: 16px; border-radius: 10px;
-    border: 1.5px dashed var(--gold); background: rgba(212,175,55,0.03);
-    position: relative; z-index: 2;
-}
-.affiliate-box p { font-size: .82rem; margin-bottom: 0; color: var(--text-muted); }
-.affiliate-box .aff-label {
-    font-size: .7rem; text-transform: uppercase; letter-spacing: .5px;
-    color: var(--gold); font-weight: 600; margin-bottom: 4px;
-}
-
-.empty-state {
-    grid-column: 1 / -1; text-align: center; padding: 60px 20px;
-    color: var(--text-muted);
-}
-.empty-state .empty-icon { font-size: 3rem; margin-bottom: 12px; opacity: .5; }
-
-footer {
-    text-align: center; padding: 32px 20px;
-    border-top: 1px solid var(--border); color: var(--text-muted); font-size: .85rem;
-}
-
-@media (max-width: 700px) {
-    .tools-grid { grid-template-columns: 1fr; }
-    header.hero { padding: 60px 16px 40px; }
-    nav { padding: 0 16px; }
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaaS Stack Directory — Curated Tools for Builders & Marketers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #1a120b;
+            --bg-secondary: #2c1810;
+            --bg-card: #231810;
+            --bg-card-hover: #2e1f15;
+            --accent-gold: #d4af37;
+            --accent-gold-bright: #e8c547;
+            --accent-yellow: #f4e4bc;
+            --text-primary: #faf8f3;
+            --text-secondary: #c9b896;
+            --text-muted: #a08b6a;
+            --tag-bg: #3d2817;
+            --tag-bg-hover: #4a3220;
+            --border-subtle: rgba(212, 175, 55, 0.15);
+            --border-glow: rgba(212, 175, 55, 0.3);
+            --shadow-gold: rgba(212, 175, 55, 0.08);
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        [data-theme="light"] {
+            --bg-primary: #f5f1e8;
+            --bg-secondary: #e8e0d0;
+            --bg-card: #faf6ed;
+            --bg-card-hover: #f0ead8;
+            --accent-gold: #b8860b;
+            --accent-gold-bright: #daa520;
+            --accent-yellow: #8b6914;
+            --text-primary: #2c1810;
+            --text-secondary: #5c4033;
+            --text-muted: #8b7355;
+            --tag-bg: #d4c5a9;
+            --tag-bg-hover: #c4b090;
+            --border-subtle: rgba(139, 105, 20, 0.15);
+            --border-glow: rgba(139, 105, 20, 0.25);
+            --shadow-gold: rgba(139, 105, 20, 0.08);
+        }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: background 0.5s ease, color 0.5s ease;
+            min-height: 100vh;
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background: var(--accent-gold); border-radius: 4px; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes shimmer { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
+        @keyframes pulse-gold { 0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); } 50% { box-shadow: 0 0 20px 5px rgba(212, 175, 55, 0.15); } }
+        @keyframes gradient-shift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .animate-in { opacity: 0; animation: fadeInUp 0.7s ease forwards; }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+        .navbar {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 1rem 2rem;
+            background: rgba(26, 18, 11, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-subtle);
+            transition: var(--transition);
+        }
+        [data-theme="light"] .navbar { background: rgba(245, 241, 232, 0.85); }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 800; color: var(--accent-gold); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; letter-spacing: -0.5px; }
+        .logo-icon { width: 36px; height: 36px; background: linear-gradient(135deg, var(--accent-gold), var(--accent-yellow)); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+        .nav-links { display: flex; gap: 2rem; align-items: center; }
+        .nav-links a { color: var(--text-secondary); text-decoration: none; font-weight: 500; font-size: 0.9rem; transition: var(--transition); position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--accent-gold); transition: width 0.3s ease; }
+        .nav-links a:hover { color: var(--accent-gold); }
+        .nav-links a:hover::after { width: 100%; }
+        .theme-toggle { background: var(--tag-bg); border: 1px solid var(--border-subtle); border-radius: 50px; padding: 0.4rem 0.8rem; cursor: pointer; color: var(--accent-gold); font-size: 1.1rem; transition: var(--transition); display: flex; align-items: center; gap: 0.3rem; }
+        .theme-toggle:hover { background: var(--tag-bg-hover); border-color: var(--accent-gold); transform: scale(1.05); }
+        .hero { padding: 10rem 2rem 5rem; text-align: center; position: relative; overflow: hidden; }
+        .hero::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(ellipse at 30% 20%, rgba(212, 175, 55, 0.08) 0%, transparent 50%), radial-gradient(ellipse at 70% 80%, rgba(244, 228, 188, 0.05) 0%, transparent 50%); pointer-events: none; }
+        .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--tag-bg); border: 1px solid var(--border-subtle); border-radius: 50px; padding: 0.5rem 1.2rem; font-size: 0.8rem; font-weight: 600; color: var(--accent-gold); margin-bottom: 1.5rem; letter-spacing: 0.5px; text-transform: uppercase; }
+        .hero-badge .pulse { width: 8px; height: 8px; background: var(--accent-gold); border-radius: 50%; animation: pulse-gold 2s infinite; }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 800; line-height: 1.1; margin-bottom: 1.5rem; background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-gold) 50%, var(--accent-yellow) 100%); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: gradient-shift 6s ease infinite; }
+        .hero-subtitle { font-size: clamp(1rem, 2vw, 1.25rem); color: var(--text-secondary); max-width: 600px; margin: 0 auto 2.5rem; font-weight: 400; }
+        .hero-stats { display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; }
+        .stat { text-align: center; }
+        .stat-number { font-size: 2rem; font-weight: 800; color: var(--accent-gold); font-family: 'Playfair Display', serif; }
+        .stat-label { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 0.2rem; }
+        .filter-bar { max-width: 1200px; margin: 0 auto 3rem; padding: 0 2rem; display: flex; gap: 0.8rem; flex-wrap: wrap; justify-content: center; }
+        .filter-btn { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 50px; padding: 0.6rem 1.4rem; color: var(--text-secondary); font-family: inherit; font-size: 0.85rem; font-weight: 500; cursor: pointer; transition: var(--transition); }
+        .filter-btn:hover, .filter-btn.active { background: var(--accent-gold); color: var(--bg-primary); border-color: var(--accent-gold); transform: translateY(-2px); box-shadow: 0 4px 15px var(--shadow-gold); }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem 5rem; }
+        .tool-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 2.5rem; margin-bottom: 2rem; position: relative; overflow: hidden; transition: var(--transition); animation: fadeInUp 0.7s ease forwards; }
+        .tool-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent-gold), var(--accent-yellow), var(--accent-gold)); background-size: 200% auto; animation: shimmer 3s linear infinite; opacity: 0; transition: opacity 0.3s ease; }
+        .tool-card:hover { transform: translateY(-4px); border-color: var(--border-glow); box-shadow: 0 20px 60px var(--shadow-gold), 0 0 0 1px var(--border-glow); }
+        .tool-card:hover::before { opacity: 1; }
+        .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.2rem; flex-wrap: wrap; gap: 1rem; }
+        .tool-number { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 800; color: var(--accent-gold); opacity: 0.15; line-height: 1; position: absolute; top: 1.5rem; right: 2rem; }
+        .tool-icon { width: 56px; height: 56px; border-radius: var(--radius-md); background: linear-gradient(135deg, var(--accent-gold), var(--accent-yellow)); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3); }
+        .tool-title-wrap { flex: 1; }
+        .tool-title-wrap h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.4rem; line-height: 1.2; }
+        .tool-title-wrap h3 span { color: var(--accent-gold); }
+        .tool-subtitle { color: var(--text-muted); font-size: 0.9rem; font-weight: 400; }
+        .tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+        .tag { background: var(--tag-bg); color: var(--accent-gold); padding: 0.3rem 0.9rem; border-radius: 50px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; transition: var(--transition); border: 1px solid transparent; cursor: pointer; }
+        .tag:hover { background: var(--tag-bg-hover); border-color: var(--accent-gold); transform: translateY(-1px); }
+        .hook { background: var(--bg-secondary); border-left: 3px solid var(--accent-gold); padding: 1.2rem 1.5rem; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin-bottom: 1.5rem; font-size: 1rem; color: var(--text-secondary); line-height: 1.7; position: relative; }
+        .hook::before { content: '"'; position: absolute; top: -0.3rem; left: 0.8rem; font-family: 'Playfair Display', serif; font-size: 3rem; color: var(--accent-gold); opacity: 0.2; line-height: 1; }
+        .features { margin-bottom: 1.5rem; }
+        .features h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent-gold); margin-bottom: 0.8rem; font-weight: 700; }
+        .feature-list { list-style: none; }
+        .feature-list li { padding: 0.5rem 0; padding-left: 1.8rem; position: relative; color: var(--text-secondary); font-size: 0.95rem; transition: var(--transition); }
+        .feature-list li::before { content: '▸'; position: absolute; left: 0; color: var(--accent-gold); font-weight: bold; transition: var(--transition); }
+        .feature-list li:hover { color: var(--text-primary); padding-left: 2rem; }
+        .feature-list li:hover::before { transform: scale(1.3); }
+        .feature-list li strong { color: var(--accent-yellow); font-weight: 600; }
+        .affiliate-box { background: linear-gradient(135deg, rgba(212, 175, 55, 0.08), rgba(244, 228, 188, 0.05)); border: 1px dashed var(--border-glow); border-radius: var(--radius-md); padding: 1.2rem 1.5rem; margin-bottom: 1.5rem; position: relative; }
+        .affiliate-box::before { content: '💰'; position: absolute; top: -12px; left: 1.5rem; background: var(--bg-card); padding: 0 0.5rem; font-size: 1.2rem; }
+        .affiliate-box h4 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent-gold); margin-bottom: 0.5rem; font-weight: 700; }
+        .affiliate-box p { color: var(--text-secondary); font-size: 0.92rem; line-height: 1.6; }
+        .pricing { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding-top: 1.2rem; border-top: 1px solid var(--border-subtle); }
+        .price-tag { display: flex; align-items: baseline; gap: 0.5rem; }
+        .price-label { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+        .price-value { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 800; color: var(--accent-gold); }
+        .price-note { font-size: 0.8rem; color: var(--text-muted); }
+        .cta-btn { background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-bright)); color: var(--bg-primary); border: none; border-radius: 50px; padding: 0.8rem 2rem; font-family: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer; transition: var(--transition); text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3); }
+        .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4); }
+        .cta-btn svg { width: 16px; height: 16px; transition: transform 0.3s ease; }
+        .cta-btn:hover svg { transform: translateX(4px); }
+        .footer { border-top: 1px solid var(--border-subtle); padding: 3rem 2rem; text-align: center; background: var(--bg-secondary); }
+        .footer p { color: var(--text-muted); font-size: 0.85rem; }
+        .footer a { color: var(--accent-gold); text-decoration: none; font-weight: 600; }
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        @media (max-width: 768px) {
+            .navbar { padding: 1rem; }
+            .nav-links { display: none; }
+            .hero { padding: 8rem 1.5rem 3rem; }
+            .hero-stats { gap: 1.5rem; }
+            .container { padding: 0 1rem 3rem; }
+            .tool-card { padding: 1.8rem; }
+            .tool-number { font-size: 2rem; top: 1rem; right: 1.5rem; }
+            .card-header { flex-direction: column; }
+            .pricing { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
 </head>
 <body>
 
-<nav>
-    <div class="nav-logo"><span>SaaS</span> Link</div>
-    <div class="nav-actions">
-        <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">🌙</button>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo"><span class="logo-icon">⚡</span>SaaS Stack</a>
+            <div class="nav-links">
+                <a href="#directory">Directory</a>
+                <a href="#reviews">Reviews</a>
+                <a href="#tutorials">Tutorials</a>
+                <a href="#affiliates">Affiliates</a>
+                <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Light/Dark Mode"><span id="theme-icon">☀️</span></button>
+            </div>
+        </div>
+    </nav>
+
+
+    <section class="hero">
+        <div class="hero-badge animate-in"><span class="pulse"></span>Updated June 2026</div>
+        <h1 class="animate-in delay-1">Curated Tools for<br>Builders & Marketers</h1>
+        <p class="hero-subtitle animate-in delay-2">Hand-picked SaaS reviews, affiliate angles, and pricing breakdowns. Find tools that fit your workflow — and your budget.</p>
+        <div class="hero-stats animate-in delay-3">
+            <div class="stat"><div class="stat-number">5</div><div class="stat-label">Tools Reviewed</div></div>
+            <div class="stat"><div class="stat-number">$0</div><div class="stat-label">Starting Price</div></div>
+            <div class="stat"><div class="stat-number">100%</div><div class="stat-label">Affiliate Ready</div></div>
+        </div>
+    </section>
+
+
+    <div class="filter-bar animate-in delay-4">
+        <button class="filter-btn active" onclick="filterTools('all')">All Tools</button>
+        <button class="filter-btn" onclick="filterTools('AI')">#AI</button>
+        <button class="filter-btn" onclick="filterTools('Coding')">#Coding</button>
+        <button class="filter-btn" onclick="filterTools('DevOps')">#DevOps</button>
+        <button class="filter-btn" onclick="filterTools('Marketing')">#Marketing</button>
+        <button class="filter-btn" onclick="filterTools('Analytics')">#Analytics</button>
     </div>
-</nav>
 
-<div class="container">
-    <header class="hero">
-        <div class="tagline-box"><span class="dot"></span> Curated tools for modern builders</div>
-        <h1>Discover the <span>best SaaS tools</span><br>for your workflow</h1>
-        <p>Hand-picked directory of essential tools for developers, product teams, and founders.</p>
-    </header>
 
-    <div class="filters" id="filters">
-        <button class="filter-btn active" data-filter="all">All</button>
-        <button class="filter-btn" data-filter="ai">#AI</button>
-        <button class="filter-btn" data-filter="coding">#Coding</button>
-        <button class="filter-btn" data-filter="devops">#DevOps</button>
-        <button class="filter-btn" data-filter="nocode">#NoCode</button>
-        <button class="filter-btn" data-filter="marketing">#Marketing</button>
-        <button class="filter-btn" data-filter="analytics">#Analytics</button>
-    </div>
+    <main class="container" id="directory">
 
-    <div class="tools-grid" id="toolsGrid">
-        <div class="tool-card" data-categories="ai,coding">
-            <div class="card-top">
-                <div class="card-icon">🤖</div>
-                <div class="card-price">From $20/mo</div>
+
+        <article class="tool-card reveal" data-tags="AI Coding DeveloperTools">
+            <span class="tool-number">01</span>
+            <div class="card-header">
+                <div class="tool-icon">🎯</div>
+                <div class="tool-title-wrap">
+                    <h3>Cursor — <span>Ship Code 10x Faster</span> with AI-Native IDE</h3>
+                    <p class="tool-subtitle">The $2B+ ARR IDE that thinks in repos, not lines</p>
+                </div>
             </div>
-            <h3>Cursor</h3>
-            <p>AI-first code editor. Built for pair-programming with LLMs directly in your editor.</p>
-            <div class="card-tags"><span class="tag">AI</span><span class="tag">Coding</span></div>
-            <a class="card-link" href="https://cursor.com" target="_blank" rel="noopener">cursor.com</a>
+            <div class="tags"><span class="tag">#AI</span><span class="tag">#Coding</span><span class="tag">#DeveloperTools</span></div>
+            <div class="hook">Cursor has blown past $2 billion in annualized revenue for a reason — it's not just autocomplete, it's an AI-native IDE that indexes your entire repo and handles multi-file refactoring with a single prompt. For developers drowning in boilerplate and complex refactors, Cursor turns "implement a Redis caching layer, update tests, and fix Docker configs" into a single command.</div>
+            <div class="features">
+                <h4>🔥 Key Features</h4>
+                <ul class="feature-list">
+                    <li><strong>Agentic Composer Mode</strong> — Define an outcome, let the AI plan and execute changes across your entire codebase</li>
+                    <li><strong>Deep Repo Indexing</strong> — Understands dependencies and context across hundreds of interconnected microservices</li>
+                    <li><strong>Multi-File Refactoring</strong> — Rename, restructure, and migrate code across files without breaking production</li>
+                </ul>
+            </div>
             <div class="affiliate-box">
-                <div class="aff-label">💰 Affiliate</div>
-                <p>Earn 20% recurring commission on referrals. <a href="https://cursor.com/affiliates" target="_blank" rel="noopener">Join program →</a></p>
+                <h4>Affiliate Angle</h4>
+                <p>Cursor's Pro plan at $20/mo pays for itself if you land just one freelance gig faster. Promote it to developer audiences via tutorial content — "How I Built X in 2 Hours with Cursor" — and earn commissions on every signup through their partner program.</p>
             </div>
-        </div>
+            <div class="pricing">
+                <div class="price-tag"><span class="price-label">Starting at</span><span class="price-value">$20/mo</span><span class="price-note">Free tier available · Business at $40/user</span></div>
+                <a href="#" class="cta-btn">Try Cursor Free<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg></a>
+            </div>
+        </article>
 
-        <div class="tool-card" data-categories="devops,coding">
-            <div class="card-top">
-                <div class="card-icon">▲</div>
-                <div class="card-price">Free</div>
+
+        <article class="tool-card reveal" data-tags="Coding DevOps SaaS">
+            <span class="tool-number">02</span>
+            <div class="card-header">
+                <div class="tool-icon">▲</div>
+                <div class="tool-title-wrap">
+                    <h3>Vercel — <span>Deploy Frontend Apps</span> at Global Scale</h3>
+                    <p class="tool-subtitle">The platform behind the fastest Next.js deployments</p>
+                </div>
             </div>
-            <h3>Vercel</h3>
-            <p>Deploy frontend apps instantly. Git-integrated, global edge network, serverless functions.</p>
-            <div class="card-tags"><span class="tag">DevOps</span><span class="tag">Coding</span></div>
-            <a class="card-link" href="https://vercel.com" target="_blank" rel="noopener">vercel.com</a>
+            <div class="tags"><span class="tag">#Coding</span><span class="tag">#DevOps</span><span class="tag">#SaaS</span></div>
+            <div class="hook">If you're shipping Next.js apps, Vercel is the deployment layer that just works — instant preview deployments, automatic rollbacks, and a global CDN that serves your app in under 50ms. No more wrestling with server config or surprise downtime during launches.</div>
+            <div class="features">
+                <h4>🔥 Key Features</h4>
+                <ul class="feature-list">
+                    <li><strong>Zero-Config Deployments</strong> — Push to Git, get a live URL with preview environments for every PR</li>
+                    <li><strong>Edge Functions</strong> — Run serverless logic globally without managing infrastructure</li>
+                    <li><strong>AI Integration (v0)</strong> — Generate UI components from prompts and deploy instantly</li>
+                </ul>
+            </div>
             <div class="affiliate-box">
-                <div class="aff-label">💰 Affiliate</div>
-                <p>Get $100 credits per referral. <a href="https://vercel.com/affiliates" target="_blank" rel="noopener">Join program →</a></p>
+                <h4>Affiliate Angle</h4>
+                <p>Vercel's free tier is perfect for "build in public" content. Create YouTube tutorials showing how to deploy SaaS MVPs in 10 minutes, then upsell viewers to Pro plans ($20/user/mo) when they outgrow the hobby tier. Their partner program rewards consistent technical content creators.</p>
             </div>
-        </div>
+            <div class="pricing">
+                <div class="price-tag"><span class="price-label">Starting at</span><span class="price-value">Free</span><span class="price-note">Pro at ~$20/user/mo · Enterprise custom</span></div>
+                <a href="#" class="cta-btn">Deploy with Vercel<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg></a>
+            </div>
+        </article>
 
-        <div class="tool-card" data-categories="ai,nocode">
-            <div class="card-top">
-                <div class="card-icon">⚡</div>
-                <div class="card-price">Free</div>
+
+        <article class="tool-card reveal" data-tags="AI Coding NoCode">
+            <span class="tool-number">03</span>
+            <div class="card-header">
+                <div class="tool-icon">🚀</div>
+                <div class="tool-title-wrap">
+                    <h3>Replit — <span>From Prompt to Published App</span> in One Workspace</h3>
+                    <p class="tool-subtitle">The AI-native cloud IDE for builders who ship fast</p>
+                </div>
             </div>
-            <h3>Replit</h3>
-            <p>Browser-based IDE with AI assistant. Build, deploy, and collaborate from anywhere.</p>
-            <div class="card-tags"><span class="tag">AI</span><span class="tag">NoCode</span></div>
-            <a class="card-link" href="https://replit.com" target="_blank" rel="noopener">replit.com</a>
+            <div class="tags"><span class="tag">#AI</span><span class="tag">#Coding</span><span class="tag">#NoCode</span></div>
+            <div class="hook">Replit Agent 4 doesn't just write code — it plans your project, sketches designs in a visual canvas, and builds web apps, mobile apps, or internal tools from the same cloud workspace. Perfect for founders and PMs who want to go from idea to prototype without hiring a dev team.</div>
+            <div class="features">
+                <h4>🔥 Key Features</h4>
+                <ul class="feature-list">
+                    <li><strong>AI Agent 4</strong> — Autonomous planning, design, and building with natural language prompts</li>
+                    <li><strong>Design Canvas</strong> — Sketch UI ideas visually before the AI generates the code</li>
+                    <li><strong>One-Click Publishing</strong> — Ship prototypes directly from the browser with built-in collaboration</li>
+                </ul>
+            </div>
             <div class="affiliate-box">
-                <div class="aff-label">💰 Affiliate</div>
-                <p>Earn 20% on subscriptions. <a href="https://replit.com/affiliates" target="_blank" rel="noopener">Join program →</a></p>
+                <h4>Affiliate Angle</h4>
+                <p>Replit's Core plan ($25/mo) targets indie hackers and startup founders. Create "Build a SaaS in 30 Minutes" TikToks or Twitter threads showing Replit Agent in action. Their referral program pays recurring commissions — great for "no-code to pro-code" transition content.</p>
             </div>
-        </div>
+            <div class="pricing">
+                <div class="price-tag"><span class="price-label">Starting at</span><span class="price-value">Free</span><span class="price-note">Core at $25/mo · Pro at $100/mo</span></div>
+                <a href="#" class="cta-btn">Start Building Free<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg></a>
+            </div>
+        </article>
 
-        <div class="tool-card" data-categories="devops,marketing">
-            <div class="card-top">
-                <div class="card-icon">🎛️</div>
-                <div class="card-price">From $10/conn</div>
+
+        <article class="tool-card reveal" data-tags="DevOps SaaS Marketing">
+            <span class="tool-number">04</span>
+            <div class="card-header">
+                <div class="tool-icon">🛡️</div>
+                <div class="tool-title-wrap">
+                    <h3>LaunchDarkly — <span>Ship Features Without Breaking</span> Production</h3>
+                    <p class="tool-subtitle">Feature flags trusted by 25% of the Fortune 500</p>
+                </div>
             </div>
-            <h3>LaunchDarkly</h3>
-            <p>Feature management platform. Ship flags, target users, and release with confidence.</p>
-            <div class="card-tags"><span class="tag">DevOps</span><span class="tag">Marketing</span></div>
-            <a class="card-link" href="https://launchdarkly.com" target="_blank" rel="noopener">launchdarkly.com</a>
+            <div class="tags"><span class="tag">#DevOps</span><span class="tag">#SaaS</span><span class="tag">#Marketing</span></div>
+            <div class="hook">When you're shipping AI features to enterprise customers, one bad deploy can tank your reputation. LaunchDarkly decouples code deployment from feature release — roll out to 5% of users, monitor errors, and kill or expand instantly without redeploying. Used by 25% of the Fortune 500.</div>
+            <div class="features">
+                <h4>🔥 Key Features</h4>
+                <ul class="feature-list">
+                    <li><strong>Feature Flags</strong> — Toggle features on/off in real-time without code changes</li>
+                    <li><strong>AI Configs</strong> — Control LLM model selection and prompt parameters at runtime</li>
+                    <li><strong>Progressive Delivery</strong> — Gradual rollouts with automatic rollback on error detection</li>
+                </ul>
+            </div>
             <div class="affiliate-box">
-                <div class="aff-label">💰 Affiliate</div>
-                <p>Referral rewards available. <a href="https://launchdarkly.com/partners" target="_blank" rel="noopener">Partner program →</a></p>
+                <h4>Affiliate Angle</h4>
+                <p>LaunchDarkly's Foundation tier starts at $10/service connection. Target engineering managers and DevOps leads with content about "reducing deployment anxiety" or "safe AI feature shipping." Their partner program offers generous commissions for enterprise referrals.</p>
             </div>
-        </div>
+            <div class="pricing">
+                <div class="price-tag"><span class="price-label">Starting at</span><span class="price-value">$10/conn</span><span class="price-note">Free dev tier · Enterprise custom</span></div>
+                <a href="#" class="cta-btn">Try LaunchDarkly<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg></a>
+            </div>
+        </article>
 
-        <div class="tool-card" data-categories="ai,analytics">
-            <div class="card-top">
-                <div class="card-icon">📊</div>
-                <div class="card-price">Free</div>
+
+        <article class="tool-card reveal" data-tags="AI Marketing Analytics">
+            <span class="tool-number">05</span>
+            <div class="card-header">
+                <div class="tool-icon">📊</div>
+                <div class="tool-title-wrap">
+                    <h3>Statsig — <span>Free Feature Flags + Advanced</span> Experimentation</h3>
+                    <p class="tool-subtitle">Now backed by OpenAI — the future of data-driven growth</p>
+                </div>
             </div>
-            <h3>Statsig</h3>
-            <p>Feature flags, A/B testing, and product analytics powered by AI insights.</p>
-            <div class="card-tags"><span class="tag">AI</span><span class="tag">Analytics</span></div>
-            <a class="card-link" href="https://statsig.com" target="_blank" rel="noopener">statsig.com</a>
+            <div class="tags"><span class="tag">#AI</span><span class="tag">#Marketing</span><span class="tag">#Analytics</span></div>
+            <div class="hook">In 2026, gut-feeling marketing is dead. Statsig gives you free feature flags + an experimentation engine that lets you run micro-tests on everything — onboarding flows, pricing pages, AI model selections — and optimize based on real user behavior, not hunches. Recently acquired by OpenAI, which signals serious staying power.</div>
+            <div class="features">
+                <h4>🔥 Key Features</h4>
+                <ul class="feature-list">
+                    <li><strong>Free Feature Flags</strong> — Unlimited flags with no credit card required to start</li>
+                    <li><strong>Warehouse-Native Analytics</strong> — Connects directly to your data warehouse for deep insights</li>
+                    <li><strong>Automated Experimentation</strong> — AI-powered test suggestions and statistical significance calculations</li>
+                </ul>
+            </div>
             <div class="affiliate-box">
-                <div class="aff-label">💰 Affiliate</div>
-                <p>Earn referral bonuses. <a href="https://statsig.com/affiliates" target="_blank" rel="noopener">Join program →</a></p>
+                <h4>Affiliate Angle</h4>
+                <p>Statsig's free tier is a marketer's dream lead magnet. Create comparison content ("Statsig vs. LaunchDarkly for Startups") or "How We Increased Conversions 40% with Feature Flags" case studies. Their Pro plan at $150/mo is an easy upsell for growth teams ready to scale experimentation.</p>
             </div>
-        </div>
-    </div>
-</div>
+            <div class="pricing">
+                <div class="price-tag"><span class="price-label">Starting at</span><span class="price-value">Free</span><span class="price-note">Pro at $150/mo · Enterprise custom</span></div>
+                <a href="#" class="cta-btn">Start Experimenting<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg></a>
+            </div>
+        </article>
 
-<footer>
-    <p><a href="https://ucfzem.github.io/saas-link">SaaS Link</a> — Curated tools for builders. Some links are affiliates.</p>
-</footer>
 
-<script>
-(function(){
-    const html = document.documentElement;
-    const toggle = document.getElementById('themeToggle');
-    const saved = localStorage.getItem('saas-theme') || 'dark';
-    html.setAttribute('data-theme', saved);
-    toggle.textContent = saved === 'dark' ? '☀️' : '🌙';
+    </main>
 
-    toggle.addEventListener('click', () => {
-        const cur = html.getAttribute('data-theme');
-        const next = cur === 'dark' ? 'light' : 'dark';
-        html.setAttribute('data-theme', next);
-        localStorage.setItem('saas-theme', next);
-        toggle.textContent = next === 'dark' ? '☀️' : '🌙';
-    });
 
-    const cards = Array.from(document.querySelectorAll('.tool-card'));
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    let activeFilter = 'all';
+    <footer class="footer">
+        <p>Curated with ⚡ by <a href="https://ucfzem.github.io" target="_blank">ucfzem.github.io</a> · SaaS Stack Directory 2026</p>
+    </footer>
 
-    filterBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            filterBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            activeFilter = btn.dataset.filter;
-            render();
-        });
-    });
 
-    function render() {
-        cards.forEach(card => {
-            const cats = card.dataset.categories || '';
-            const match = activeFilter === 'all' || cats.split(',').includes(activeFilter);
-            card.style.display = match ? '' : 'none';
-            if (match) setTimeout(() => card.classList.add('visible'), 40);
-        });
-        const visible = cards.filter(c => c.style.display !== 'none').length;
-        const existing = document.querySelector('.empty-state');
-        if (visible === 0) {
-            if (!existing) {
-                const el = document.createElement('div');
-                el.className = 'empty-state';
-                el.innerHTML = '<div class="empty-icon">🔍</div><p>No tools match this category. Try a different filter.</p>';
-                document.getElementById('toolsGrid').appendChild(el);
+    <script>
+        function toggleTheme() {
+            const html = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            if (html.getAttribute('data-theme') === 'light') {
+                html.removeAttribute('data-theme');
+                icon.textContent = '☀️';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                html.setAttribute('data-theme', 'light');
+                icon.textContent = '🌙';
+                localStorage.setItem('theme', 'light');
             }
-        } else if (existing) existing.remove();
-    }
-
-    const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                observer.unobserve(entry.target);
-            }
+        }
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light') {
+            document.documentElement.setAttribute('data-theme', 'light');
+            document.getElementById('theme-icon').textContent = '🌙';
+        }
+        function filterTools(category) {
+            const cards = document.querySelectorAll('.tool-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.includes(category) || (category === 'all' && btn.textContent === 'All Tools')) {
+                    btn.classList.add('active');
+                }
+            });
+            cards.forEach(card => {
+                const tags = card.getAttribute('data-tags');
+                if (category === 'all' || tags.includes(category)) {
+                    card.style.display = 'block';
+                    setTimeout(() => { card.style.opacity = '1'; card.style.transform = 'translateY(0)'; }, 50);
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    setTimeout(() => { card.style.display = 'none'; }, 300);
+                }
+            });
+        }
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
         });
-    }, { threshold: 0.1, rootMargin: '40px' });
-    cards.forEach(card => observer.observe(card));
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            navbar.style.boxShadow = window.pageYOffset > 100 ? '0 4px 30px rgba(0,0,0,0.3)' : 'none';
+        });
+    </script>
 
-    render();
-})();
-</script>
+
 </body>
 </html>
