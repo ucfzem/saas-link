@@ -2,7 +2,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SaaS Stack Directory — Curated Tools for Builders & Marketers</title>
+    <title>SaaS Stack — Tools by ucfzem</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
     <style>
@@ -123,10 +123,6 @@
         .feature-list li:hover { color: var(--text-primary); padding-left: 2rem; }
         .feature-list li:hover::before { transform: scale(1.3); }
         .feature-list li strong { color: var(--accent-yellow); font-weight: 600; }
-        .affiliate-box { background: linear-gradient(135deg, rgba(212, 175, 55, 0.08), rgba(244, 228, 188, 0.05)); border: 1px dashed var(--border-glow); border-radius: var(--radius-md); padding: 1.2rem 1.5rem; margin-bottom: 1.5rem; position: relative; }
-        .affiliate-box::before { content: '💰'; position: absolute; top: -12px; left: 1.5rem; background: var(--bg-card); padding: 0 0.5rem; font-size: 1.2rem; }
-        .affiliate-box h4 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent-gold); margin-bottom: 0.5rem; font-weight: 700; }
-        .affiliate-box p { color: var(--text-secondary); font-size: 0.92rem; line-height: 1.6; }
         .pricing { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding-top: 1.2rem; border-top: 1px solid var(--border-subtle); }
         .price-tag { display: flex; align-items: baseline; gap: 0.5rem; }
         .price-label { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
@@ -156,203 +152,199 @@
 </head>
 <body>
 
-
     <nav class="navbar">
         <div class="nav-container">
             <a href="#" class="logo"><span class="logo-icon">⚡</span>SaaS Stack</a>
             <div class="nav-links">
                 <a href="#directory">Directory</a>
-                <a href="#reviews">Reviews</a>
-                <a href="#tutorials">Tutorials</a>
-                <a href="#affiliates">Affiliates</a>
+                <a href="https://ucfzem.github.io/works/" target="_blank">Portfolio</a>
                 <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Light/Dark Mode"><span id="theme-icon">☀️</span></button>
             </div>
         </div>
     </nav>
 
-
     <section class="hero">
-        <div class="hero-badge animate-in"><span class="pulse"></span>Updated June 2026</div>
-        <h1 class="animate-in delay-1">Curated Tools for<br>Builders & Marketers</h1>
-        <p class="hero-subtitle animate-in delay-2">Hand-picked SaaS reviews, affiliate angles, and pricing breakdowns. Find tools that fit your workflow — and your budget.</p>
+        <div class="hero-badge animate-in"><span class="pulse"></span>Built by ucfzem</div>
+        <h1 class="animate-in delay-1">Real SaaS Tools<br>Built from Scratch</h1>
+        <p class="hero-subtitle animate-in delay-2">Free, open, and production-ready. Every tool here is built and maintained by ucfzem.</p>
         <div class="hero-stats animate-in delay-3">
-            <div class="stat"><div class="stat-number">5</div><div class="stat-label">Tools Reviewed</div></div>
-            <div class="stat"><div class="stat-number">$0</div><div class="stat-label">Starting Price</div></div>
-            <div class="stat"><div class="stat-number">100%</div><div class="stat-label">Affiliate Ready</div></div>
+            <div class="stat"><div class="stat-number">6</div><div class="stat-label">Tools Live</div></div>
+            <div class="stat"><div class="stat-number">100%</div><div class="stat-label">Free</div></div>
+            <div class="stat"><div class="stat-number">FR/EN</div><div class="stat-label">Multilingual</div></div>
         </div>
     </section>
 
-
     <div class="filter-bar animate-in delay-4">
         <button class="filter-btn active" onclick="filterTools('all')">All Tools</button>
+        <button class="filter-btn" onclick="filterTools('Finance')">#Finance</button>
+        <button class="filter-btn" onclick="filterTools('Image')">#Image</button>
         <button class="filter-btn" onclick="filterTools('AI')">#AI</button>
-        <button class="filter-btn" onclick="filterTools('Coding')">#Coding</button>
-        <button class="filter-btn" onclick="filterTools('DevOps')">#DevOps</button>
-        <button class="filter-btn" onclick="filterTools('Marketing')">#Marketing</button>
-        <button class="filter-btn" onclick="filterTools('Analytics')">#Analytics</button>
+        <button class="filter-btn" onclick="filterTools('Productivity')">#Productivity</button>
     </div>
-
 
     <main class="container" id="directory">
 
-
-        <article class="tool-card reveal" data-tags="AI Coding DeveloperTools">
+        <!-- MicroInvoice -->
+        <article class="tool-card reveal" data-tags="Finance Productivity">
             <span class="tool-number">01</span>
             <div class="card-header">
-                <div class="tool-icon">🎯</div>
+                <div class="tool-icon">🧾</div>
                 <div class="tool-title-wrap">
-                    <h3>Cursor — <span>Ship Code 10x Faster</span> with AI-Native IDE</h3>
-                    <p class="tool-subtitle">The $2B+ ARR IDE that thinks in repos, not lines</p>
+                    <h3>MicroInvoice — <span>Factures PDF</span> en Ligne</h3>
+                    <p class="tool-subtitle">Générateur de factures gratuit avec TVA, logo, multilingue</p>
                 </div>
             </div>
-            <div class="tags"><span class="tag">#AI</span><span class="tag">#Coding</span><span class="tag">#DeveloperTools</span></div>
-            <div class="hook">Cursor has blown past $2 billion in annualized revenue for a reason — it's not just autocomplete, it's an AI-native IDE that indexes your entire repo and handles multi-file refactoring with a single prompt. For developers drowning in boilerplate and complex refactors, Cursor turns "implement a Redis caching layer, update tests, and fix Docker configs" into a single command.</div>
+            <div class="tags"><span class="tag">#Finance</span><span class="tag">#Productivity</span></div>
+            <div class="hook">Créez des factures PDF professionnelles en 30 secondes. MicroInvoice gère la TVA, les logos, les devises multiples, et l'historique local — le tout sans inscription, sans serveur, sans limite.</div>
             <div class="features">
-                <h4>🔥 Key Features</h4>
+                <h4>🔥 Fonctionnalités</h4>
                 <ul class="feature-list">
-                    <li><strong>Agentic Composer Mode</strong> — Define an outcome, let the AI plan and execute changes across your entire codebase</li>
-                    <li><strong>Deep Repo Indexing</strong> — Understands dependencies and context across hundreds of interconnected microservices</li>
-                    <li><strong>Multi-File Refactoring</strong> — Rename, restructure, and migrate code across files without breaking production</li>
+                    <li><strong>Multilingue</strong> — FR, EN, ES avec commutation instantanée</li>
+                    <li><strong>PDF natif</strong> — Généré côté client, aucune donnée envoyée</li>
+                    <li><strong>Logo + TVA</strong> — Personnalisation complète, calcul automatique</li>
                 </ul>
             </div>
-            <div class="affiliate-box">
-                <h4>Affiliate Angle</h4>
-                <p>Cursor's Pro plan at $20/mo pays for itself if you land just one freelance gig faster. Promote it to developer audiences via tutorial content — "How I Built X in 2 Hours with Cursor" — and earn commissions on every signup through their partner program.</p>
-            </div>
             <div class="pricing">
-                <div class="price-tag"><span class="price-label">Starting at</span><span class="price-value">$20/mo</span><span class="price-note">Free tier available · Business at $40/user</span></div>
-                <a href="#" class="cta-btn">Try Cursor Free<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg></a>
+                <div class="price-tag"><span class="price-label">Prix</span><span class="price-value">Gratuit</span><span class="price-note">· Aucune limite · Aucune inscription</span></div>
+                <a href="https://ucfzem.github.io/microinvoice/" target="_blank" class="cta-btn">Essayer MicroInvoice<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg></a>
             </div>
         </article>
 
-
-        <article class="tool-card reveal" data-tags="Coding DevOps SaaS">
+        <!-- Pristine -->
+        <article class="tool-card reveal" data-tags="Image AI">
             <span class="tool-number">02</span>
             <div class="card-header">
-                <div class="tool-icon">▲</div>
+                <div class="tool-icon">✨</div>
                 <div class="tool-title-wrap">
-                    <h3>Vercel — <span>Deploy Frontend Apps</span> at Global Scale</h3>
-                    <p class="tool-subtitle">The platform behind the fastest Next.js deployments</p>
+                    <h3>Pristine — <span>Éditeur d'Images</span> Intelligent</h3>
+                    <p class="tool-subtitle">Suppression de fond, filtres, recadrage, dessin, avatar</p>
                 </div>
             </div>
-            <div class="tags"><span class="tag">#Coding</span><span class="tag">#DevOps</span><span class="tag">#SaaS</span></div>
-            <div class="hook">If you're shipping Next.js apps, Vercel is the deployment layer that just works — instant preview deployments, automatic rollbacks, and a global CDN that serves your app in under 50ms. No more wrestling with server config or surprise downtime during launches.</div>
+            <div class="tags"><span class="tag">#Image</span><span class="tag">#AI</span></div>
+            <div class="hook">Un éditeur d'images complet qui tourne dans le navigateur. Supprimez l'arrière-plan en un clic, appliquez des filtres, redimensionnez, dessinez, ou générez un avatar — 100% gratuit, 0 upload serveur.</div>
             <div class="features">
-                <h4>🔥 Key Features</h4>
+                <h4>🔥 Fonctionnalités</h4>
                 <ul class="feature-list">
-                    <li><strong>Zero-Config Deployments</strong> — Push to Git, get a live URL with preview environments for every PR</li>
-                    <li><strong>Edge Functions</strong> — Run serverless logic globally without managing infrastructure</li>
-                    <li><strong>AI Integration (v0)</strong> — Generate UI components from prompts and deploy instantly</li>
+                    <li><strong>Suppression de fond</strong> — IA intégrée, résultat en millisecondes</li>
+                    <li><strong>Filtres + Ajustements</strong> — Luminosité, contraste, saturation, flou</li>
+                    <li><strong>Recadrage & Rotation</strong> — Outils de transformation complets</li>
                 </ul>
             </div>
-            <div class="affiliate-box">
-                <h4>Affiliate Angle</h4>
-                <p>Vercel's free tier is perfect for "build in public" content. Create YouTube tutorials showing how to deploy SaaS MVPs in 10 minutes, then upsell viewers to Pro plans ($20/user/mo) when they outgrow the hobby tier. Their partner program rewards consistent technical content creators.</p>
-            </div>
             <div class="pricing">
-                <div class="price-tag"><span class="price-label">Starting at</span><span class="price-value">Free</span><span class="price-note">Pro at ~$20/user/mo · Enterprise custom</span></div>
-                <a href="#" class="cta-btn">Deploy with Vercel<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg></a>
+                <div class="price-tag"><span class="price-label">Prix</span><span class="price-value">Gratuit</span><span class="price-note">· Premium disponible · 100% client-side</span></div>
+                <a href="https://ucfzem.github.io/pristine/" target="_blank" class="cta-btn">Essayer Pristine<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg></a>
             </div>
         </article>
 
-
-        <article class="tool-card reveal" data-tags="AI Coding NoCode">
+        <!-- XtraMagical -->
+        <article class="tool-card reveal" data-tags="AI Image">
             <span class="tool-number">03</span>
             <div class="card-header">
-                <div class="tool-icon">🚀</div>
+                <div class="tool-icon">🤖</div>
                 <div class="tool-title-wrap">
-                    <h3>Replit — <span>From Prompt to Published App</span> in One Workspace</h3>
-                    <p class="tool-subtitle">The AI-native cloud IDE for builders who ship fast</p>
+                    <h3>XtraMagical — <span>Renommage IA</span> + Générateur d'Images</h3>
+                    <p class="tool-subtitle">COCO-SSD + MobileNet + OCR + Détection de flare</p>
                 </div>
             </div>
-            <div class="tags"><span class="tag">#AI</span><span class="tag">#Coding</span><span class="tag">#NoCode</span></div>
-            <div class="hook">Replit Agent 4 doesn't just write code — it plans your project, sketches designs in a visual canvas, and builds web apps, mobile apps, or internal tools from the same cloud workspace. Perfect for founders and PMs who want to go from idea to prototype without hiring a dev team.</div>
+            <div class="tags"><span class="tag">#AI</span><span class="tag">#Image</span></div>
+            <div class="hook">Analysez et renommez vos photos par lot avec 4 modèles IA : détection d'objets (COCO-SSD, 80 classes), classification (MobileNet, 1000 classes), OCR (Tesseract.js), et détection de flare optique. Génération d'images via Pollinations.ai.</div>
             <div class="features">
-                <h4>🔥 Key Features</h4>
+                <h4>🔥 Fonctionnalités</h4>
                 <ul class="feature-list">
-                    <li><strong>AI Agent 4</strong> — Autonomous planning, design, and building with natural language prompts</li>
-                    <li><strong>Design Canvas</strong> — Sketch UI ideas visually before the AI generates the code</li>
-                    <li><strong>One-Click Publishing</strong> — Ship prototypes directly from the browser with built-in collaboration</li>
+                    <li><strong>4 modèles IA</strong> — Objets + classification + texte + flare</li>
+                    <li><strong>Renommage intelligent</strong> — {marque}-{modele}-{couleur}-{contexte}</li>
+                    <li><strong>Générateur d'images</strong> — Prompts enrichis via Pollinations.ai</li>
                 </ul>
             </div>
-            <div class="affiliate-box">
-                <h4>Affiliate Angle</h4>
-                <p>Replit's Core plan ($25/mo) targets indie hackers and startup founders. Create "Build a SaaS in 30 Minutes" TikToks or Twitter threads showing Replit Agent in action. Their referral program pays recurring commissions — great for "no-code to pro-code" transition content.</p>
-            </div>
             <div class="pricing">
-                <div class="price-tag"><span class="price-label">Starting at</span><span class="price-value">Free</span><span class="price-note">Core at $25/mo · Pro at $100/mo</span></div>
-                <a href="#" class="cta-btn">Start Building Free<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg></a>
+                <div class="price-tag"><span class="price-label">Prix</span><span class="price-value">Gratuit</span><span class="price-note">· JSZip inclus · Téléchargement ZIP</span></div>
+                <a href="https://ucfzem.github.io/XtraMagical/" target="_blank" class="cta-btn">Essayer XtraMagical<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg></a>
             </div>
         </article>
 
-
-        <article class="tool-card reveal" data-tags="DevOps SaaS Marketing">
+        <!-- NanoLink -->
+        <article class="tool-card reveal" data-tags="Productivity">
             <span class="tool-number">04</span>
             <div class="card-header">
-                <div class="tool-icon">🛡️</div>
+                <div class="tool-icon">🔗</div>
                 <div class="tool-title-wrap">
-                    <h3>LaunchDarkly — <span>Ship Features Without Breaking</span> Production</h3>
-                    <p class="tool-subtitle">Feature flags trusted by 25% of the Fortune 500</p>
+                    <h3>NanoLink — <span>Raccourcisseur</span> de Liens</h3>
+                    <p class="tool-subtitle">URL shortener · QR codes · Click analytics</p>
                 </div>
             </div>
-            <div class="tags"><span class="tag">#DevOps</span><span class="tag">#SaaS</span><span class="tag">#Marketing</span></div>
-            <div class="hook">When you're shipping AI features to enterprise customers, one bad deploy can tank your reputation. LaunchDarkly decouples code deployment from feature release — roll out to 5% of users, monitor errors, and kill or expand instantly without redeploying. Used by 25% of the Fortune 500.</div>
+            <div class="tags"><span class="tag">#Productivity</span></div>
+            <div class="hook">NanoLink transforme vos URLs en liens courts et mémorisables. Génération de QR codes intégrée, suivi des clics, et interface minimaliste. Hébergé sur Cloudflare Pages pour une rapidité maximale.</div>
             <div class="features">
-                <h4>🔥 Key Features</h4>
+                <h4>🔥 Fonctionnalités</h4>
                 <ul class="feature-list">
-                    <li><strong>Feature Flags</strong> — Toggle features on/off in real-time without code changes</li>
-                    <li><strong>AI Configs</strong> — Control LLM model selection and prompt parameters at runtime</li>
-                    <li><strong>Progressive Delivery</strong> — Gradual rollouts with automatic rollback on error detection</li>
+                    <li><strong>Liens courts</strong> — Création instantanée, personnalisation</li>
+                    <li><strong>QR codes</strong> — Générés automatiquement pour chaque lien</li>
+                    <li><strong>Analytics</strong> — Suivi des clics en temps réel</li>
                 </ul>
             </div>
-            <div class="affiliate-box">
-                <h4>Affiliate Angle</h4>
-                <p>LaunchDarkly's Foundation tier starts at $10/service connection. Target engineering managers and DevOps leads with content about "reducing deployment anxiety" or "safe AI feature shipping." Their partner program offers generous commissions for enterprise referrals.</p>
-            </div>
             <div class="pricing">
-                <div class="price-tag"><span class="price-label">Starting at</span><span class="price-value">$10/conn</span><span class="price-note">Free dev tier · Enterprise custom</span></div>
-                <a href="#" class="cta-btn">Try LaunchDarkly<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg></a>
+                <div class="price-tag"><span class="price-label">Prix</span><span class="price-value">Gratuit</span><span class="price-note">· Cloudflare Pages · 100% fonctionnel</span></div>
+                <a href="https://nanolink-v2.pages.dev" target="_blank" class="cta-btn">Essayer NanoLink<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg></a>
             </div>
         </article>
 
-
-        <article class="tool-card reveal" data-tags="AI Marketing Analytics">
+        <!-- CVForge -->
+        <article class="tool-card reveal" data-tags="Productivity">
             <span class="tool-number">05</span>
+            <div class="card-header">
+                <div class="tool-icon">📄</div>
+                <div class="tool-title-wrap">
+                    <h3>CVForge — <span>CV Professionnel</span> en Ligne</h3>
+                    <p class="tool-subtitle">Générateur de CV multilingue avec prévisualisation temps réel</p>
+                </div>
+            </div>
+            <div class="tags"><span class="tag">#Productivity</span></div>
+            <div class="hook">Construisez un CV professionnel en quelques minutes. CVForge propose des templates élégants, une édition temps réel, et l'export PDF — le tout sans inscription, sans publicité, sans limite.</div>
+            <div class="features">
+                <h4>🔥 Fonctionnalités</h4>
+                <ul class="feature-list">
+                    <li><strong>Prévisualisation temps réel</strong> — Ce que vous voyez est ce que vous exportez</li>
+                    <li><strong>Multilingue</strong> — FR, EN, AR, ES — parfait pour les candidats internationaux</li>
+                    <li><strong>Export PDF</strong> — Téléchargement direct, format professionnel</li>
+                </ul>
+            </div>
+            <div class="pricing">
+                <div class="price-tag"><span class="price-label">Prix</span><span class="price-value">Gratuit</span><span class="price-note">· Badge "Free" · Templates pro</span></div>
+                <a href="https://ucfzem.github.io/cvforge/" target="_blank" class="cta-btn">Essayer CVForge<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg></a>
+            </div>
+        </article>
+
+        <!-- ComptaEasy -->
+        <article class="tool-card reveal" data-tags="Finance Productivity">
+            <span class="tool-number">06</span>
             <div class="card-header">
                 <div class="tool-icon">📊</div>
                 <div class="tool-title-wrap">
-                    <h3>Statsig — <span>Free Feature Flags + Advanced</span> Experimentation</h3>
-                    <p class="tool-subtitle">Now backed by OpenAI — the future of data-driven growth</p>
+                    <h3>ComptaEasy — <span>Plateforme Comptable</span> Nouvelle Génération</h3>
+                    <p class="tool-subtitle">Saisie, lettrage, TVA, bilan, IA fiscale — tout-en-un</p>
                 </div>
             </div>
-            <div class="tags"><span class="tag">#AI</span><span class="tag">#Marketing</span><span class="tag">#Analytics</span></div>
-            <div class="hook">In 2026, gut-feeling marketing is dead. Statsig gives you free feature flags + an experimentation engine that lets you run micro-tests on everything — onboarding flows, pricing pages, AI model selections — and optimize based on real user behavior, not hunches. Recently acquired by OpenAI, which signals serious staying power.</div>
+            <div class="tags"><span class="tag">#Finance</span><span class="tag">#Productivity</span></div>
+            <div class="hook">ComptaEasy est conçue pour les experts-comptables et les TPE/PME. Saisie comptable, lettrage automatique, déclarations de TVA, bilan comptable, et assistance IA fiscale — le tout dans une interface moderne et multilingue (FR/EN/ES/AR).</div>
             <div class="features">
-                <h4>🔥 Key Features</h4>
+                <h4>🔥 Fonctionnalités</h4>
                 <ul class="feature-list">
-                    <li><strong>Free Feature Flags</strong> — Unlimited flags with no credit card required to start</li>
-                    <li><strong>Warehouse-Native Analytics</strong> — Connects directly to your data warehouse for deep insights</li>
-                    <li><strong>Automated Experimentation</strong> — AI-powered test suggestions and statistical significance calculations</li>
+                    <li><strong>Saisie & Lettrage</strong> — Comptabilité simplifiée avec rapprochement automatique</li>
+                    <li><strong>TVA & Bilan</strong> — Déclarations et états financiers générés automatiquement</li>
+                    <li><strong>IA Fiscale</strong> — Assistance intelligente pour la conformité et l'optimisation</li>
                 </ul>
             </div>
-            <div class="affiliate-box">
-                <h4>Affiliate Angle</h4>
-                <p>Statsig's free tier is a marketer's dream lead magnet. Create comparison content ("Statsig vs. LaunchDarkly for Startups") or "How We Increased Conversions 40% with Feature Flags" case studies. Their Pro plan at $150/mo is an easy upsell for growth teams ready to scale experimentation.</p>
-            </div>
             <div class="pricing">
-                <div class="price-tag"><span class="price-label">Starting at</span><span class="price-value">Free</span><span class="price-note">Pro at $150/mo · Enterprise custom</span></div>
-                <a href="#" class="cta-btn">Start Experimenting<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg></a>
+                <div class="price-tag"><span class="price-label">Prix</span><span class="price-value">Gratuit</span><span class="price-note">· Premium à venir · Multilingue</span></div>
+                <a href="https://ucfzem.github.io/comptaeasy" target="_blank" class="cta-btn">Essayer ComptaEasy<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg></a>
             </div>
         </article>
 
-
     </main>
 
-
     <footer class="footer">
-        <p>Curated with ⚡ by <a href="https://ucfzem.github.io" target="_blank">ucfzem.github.io</a> · SaaS Stack Directory 2026</p>
+        <p>Built by <a href="https://ucfzem.github.io" target="_blank">ucfzem</a> · <a href="https://ucfzem.github.io/works/" target="_blank">All Projects</a> · SaaS Stack Directory 2026</p>
     </footer>
-
 
     <script>
         function toggleTheme() {
@@ -411,7 +403,6 @@
             navbar.style.boxShadow = window.pageYOffset > 100 ? '0 4px 30px rgba(0,0,0,0.3)' : 'none';
         });
     </script>
-
 
 </body>
 </html>
